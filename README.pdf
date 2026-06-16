@@ -1,0 +1,31 @@
+### AI training data sheet project
+---
+## Book popularity based on its characteristics
+---
+
+
+Name: Radulescu Laura
+Series: 314CB. 
+
+## Theme
+For this project, I chose to solve a Regression problem. My goal was to predict a book's chance of beingh bought based on its characteristics, like its page count, genre, and author.
+
+I chose to generate a sintetic data set with 900 instances (more than 700 as required in the PDF)
+ 
+# Features: 
+
+The dataset has 8 columns with different data types: Integers (pages, reviews, year), Floats (rating, author_fame, hype_score), Categorical Strings (genre), and Booleans (is_series).
+ 
+ The Math: To calculate the target variable (hype_score), I wrote a formula that mimics real life. A book gets a lot of points for a high rating and author_fame. I used a math log function (np.log1p) on the reviews so that books with massive amounts of reviews wouldn't break the scale. I also added some random noise (np.random.normal) so the data isn't perfectly predictable.
+ 
+ Missing Data: I intentionally deleted 15 ratings to simulate real-world missing data like an unrated, newly published book. Finally, I split the data into train.csv (650 books) and test.csv (250 books)
+ 
+ Exploratory Data Analysis (EDA) : I ran several checks and graphs on the training set:
+   -> Missing Values: I found the 15 missing ratings. Instead of deleting those rows and losing data, I filled them using the median rating of the training set.
+   -> Distributions: I plotted histograms for the numeric columns and bar charts for the genres. The genres are pretty balanced, so the model won't be biased toward just one type of book.Outliers: I used boxplots to check for extreme values. Since the data is synthetically controlled by my limits, there weren't any crazy outliers that needed to be deleted.
+   -> Correlations: I generated a heatmap. As expected, rating, reviews, and author_fame showed the strongest positive correlation with the hype_score.
+   
+ The Machine Learning ModelBefore training :
+  1. I used a LabelEncoder to turn the text-based genre column into numbers so the model could understand it
+  2. I chose a standard Linear Regression model to act as my baseline. After training it on the training set, I tested it on the 250 hidden books.
+  3. Results:The RMSE and MAE were very low.The R-squared ($R^2$) score was very close to 1.0.Looking at the "Actual vs Predicted" scatter plot, the dots form a nearly perfect diagonal line. The residuals histogram is also nicely centered at 0. This proves the model was a succes
